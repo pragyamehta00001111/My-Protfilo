@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pragya Mehta — Portfolio</title>
+<meta name="description" content="Pragya Mehta - Full-stack developer, learning machine learning & cybersecurity. Portfolio, projects, resume and contact." />
+<meta name="theme-color" content="#071028" />
+<!-- Favicons as inline SVG to avoid external files -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2306b6d4'/%3E%3Ctext x='50' y='56' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EPM%3C/text%3E%3C/svg%3E">
+<style>
+  /* ------------------------------------------------------------
+     BASE VARIABLES, RESET & LAYOUT
+     ------------------------------------------------------------ */
+  :root{
+    --bg: #0f1724;
+    --bg-2: #071028;
+    --card: #0b1220;
+    --muted: #94a3b8;
+    --muted-2:#9fb0c6;
+    --accent: #06b6d4;
+    --accent-2:#7c3aed;
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.04);
+    --radius:16px;
+    --max-width:1100px;
+    --ease: cubic-bezier(.22,.9,.35,1);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent 6%),
+                linear-gradient(180deg,var(--bg),var(--bg-2) 140%);
+    color: #e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    justify-content:center;
+    padding:28px 18px;
+    transition: background .4s var(--ease), color .4s var(--ease);
+  }
+
+  .wrap{width:100%; max-width:var(--max-width); margin:0 auto;}
+
+/* ------------------------------------------------------------
+   HEADER / NAV
+   ------------------------------------------------------------ */
+  header{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#021820;font-size:18px;
+    box-shadow:0 6px 30px rgba(2,6,23,0.6);
+    transform-origin:center;
+    transition:transform .45s var(--ease);
+  }
+  .logo:hover{transform:rotate(8deg) scale(1.04)}
+  .brand h1{font-size:18px;margin:0;font-weight:700}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav{display:flex;gap:12px;align-items:center}
+  .nav-links{display:flex;gap:12px;align-items:center}
+  nav a{
+    color:var(--muted); text-decoration:none; font-size:14px; padding:8px 10px; border-radius:10px;
+    transition: color .25s var(--ease), background .25s var(--ease), transform .15s var(--ease);
+  }
+  nav a:hover{ color:#fff; transform:translateY(-2px) }
+  .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#032026; padding:8px 12px; border-radius:10px; font-weight:700; text-decoration:none}
+
+  /* hamburger for mobile */
+  .hamburger{display:none; width:42px;height:42px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  @media (max-width:760px){ nav .nav-links{display:none} .hamburger{display:flex} }
+
+/* ------------------------------------------------------------
+   HERO
+   ------------------------------------------------------------ */
+  .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:28px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+  .intro h2{margin:0 0 10px;font-size:28px;line-height:1.05;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .intro p{margin:0;color:var(--muted);line-height:1.6}
+  .socials{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted);text-decoration:none}
+  .chip svg{width:14px;height:14px;opacity:.9}
+  .chip:hover{transform:translateY(-4px); color:#fff}
+
+  .profile{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .avatar{width:220px;height:220px;border-radius:16px;background:linear-gradient(135deg,#0ea5a0,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#021820;box-shadow:0 10px 40px rgba(0,0,0,0.6); transition:transform .35s var(--ease)}
+  .avatar:hover{transform:scale(1.03)}
+  .meta{display:flex;gap:10px}
+  .meta .m{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:10px;border-radius:10px;text-align:center;min-width:90px}
+  .meta strong{display:block;font-size:18px}
+  .meta span{font-size:12px;color:var(--muted)}
+
+/* ------------------------------------------------------------
+   PROJECTS / CARDS GRID
+   ------------------------------------------------------------ */
+  .section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .3s var(--ease), box-shadow .3s var(--ease);transform-origin:center;opacity:0;transform:translateY(20px)}
+  .proj.show{opacity:1;transform:translateY(0)}
+  .proj:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.5);border:1px solid var(--accent)}
+  .proj h3{margin:0 0 6px;font-size:16px;color:#fff}
+  .proj p{margin:0;color:var(--muted);font-size:14px}
+  .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tag{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+
+  /* project image placeholder */
+  .proj .thumb{height:120px;border-radius:10px;background:linear-gradient(135deg,#041426,#0b1730);display:flex;align-items:center;justify-content:center;color:var(--muted);margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)}
+
+/* ------------------------------------------------------------
+   SKILLS / TIMELINE / TESTIMONIALS
+   ------------------------------------------------------------ */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+  .skills ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .skills li{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;font-size:13px}
+  .timeline{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+  .timeline-item{display:flex;gap:12px;margin-bottom:10px}
+  .timeline-item:last-child{margin-bottom:0}
+  .timeline .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px}
+  .timeline h4{margin:0;font-size:14px}
+  .timeline p{margin:0;color:var(--muted);font-size:13px}
+
+/* ------------------------------------------------------------
+   CONTACT / FORM / BUTTONS
+   ------------------------------------------------------------ */
+  .contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-weight:600}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#041820}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+  input,textarea{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;width:100%}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .form-row .full{grid-column:1/-1}
+  .form-actions{display:flex;gap:8px;align-items:center}
+
+/* ------------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------------ */
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:8px}
+
+/* ------------------------------------------------------------
+   TOAST / NOTIFICATION
+   ------------------------------------------------------------ */
+  .toast{position:fixed;right:20px;bottom:20px;background:#041726;color:#dff7fb;padding:10px 14px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.6);opacity:0;transform:translateY(20px);transition:all .35s var(--ease);z-index:9999}
+  .toast.show{opacity:1;transform:translateY(0)}
+
+/* ------------------------------------------------------------
+   THEME (LIGHT MODE)
+   ------------------------------------------------------------ */
+  .light{ --bg: #f8fafc; --bg-2:#e6eef6; --muted:#475569; --muted-2:#6b7280; --card:#ffffff; --glass: rgba(2,6,23,0.04); color-scheme:light; }
+  .light body{color:#0b1720}
+
+  /* ------------------------------------------------------------
+     RESPONSIVE
+     ------------------------------------------------------------ */
+  @media (max-width:1100px){ .projects{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr 320px} }
+  @media (max-width:760px){
+    .projects{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr}
+    .wrap{padding:0 6px}
+    .meta{gap:8px}
+    .brand h1{font-size:15px}
+    .brand p{display:none}
+  }
+  @media (max-width:480px){
+    header{flex-direction:column;align-items:flex-start;gap:12px}
+    .profile{align-items:flex-start}
+    .avatar{width:140px;height:140px;font-size:32px}
+    .card{padding:18px}
+    .logo{width:48px;height:48px}
+  }
+
+  /* tiny helpers */
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .center{text-align:center}
+  /* smooth anchor scroll offset fix */
+  :target::before{content:"";display:block;height:90px;margin-top:-90px}
+</style>
+</head>
+<body>
+<div class="wrap" id="pageWrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo" aria-hidden="true">PM</div>
+      <div>
+        <h1>Pragya Mehta</h1>
+        <p>Web Developer • Student • Learner</p>
+      </div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <div class="nav-links" role="navigation" aria-hidden="false">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#timeline">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="cta" id="downloadResumeBtn" title="Download Resume">Resume</button>
+        <button class="cta" id="themeToggle" title="Toggle light/dark" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 10px;border-radius:10px">🌙</button>
+        <div class="hamburger" id="hamburger" aria-hidden="true" title="Open menu" style="display:none">
+          <!-- simple 3-line icon -->
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="18" height="2" rx="1" fill="white" opacity="0.9"/>
+            <rect y="6" width="18" height="2" rx="1" fill="white" opacity="0.9"/>
+            <rect y="12" width="18" height="2" rx="1" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO / ABOUT -->
+  <section id="about" class="hero" aria-labelledby="aboutHeading">
+    <div class="intro card" role="region" aria-label="Introduction">
+      <h2 id="aboutHeading">Hi — I’m Pragya. I build things for the web.</h2>
+      <p>I create accessible, performant websites and web apps with a focus on clean visual design and reliable code. I'm currently learning <strong>machine learning</strong> and <strong>cybersecurity</strong>, devoting ~4 hours/day to study and projects. I'm open to internships and real-world experience.</p>
+
+      <div style="margin-top:14px">
+        <a class="chip" href="https://github.com/pragya" target="_blank" rel="noopener" aria-label="GitHub"> 
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C7.03 2 3 6.03 3 11c0 4 2.54 7.38 6.06 8.57.44.08.6-.19.6-.42 0-.21-.01-.77-.01-1.5-2.46.53-2.98-1.2-2.98-1.2-.4-1.03-.97-1.31-.97-1.31-.79-.53.06-.52.06-.52.88.06 1.34.9 1.34.9.77 1.34 2.02.95 2.51.73.08-.58.3-.95.55-1.17-1.97-.22-4.04-.98-4.04-4.36 0-.96.34-1.75.9-2.37-.09-.22-.39-1.1.08-2.3 0 0 .73-.24 2.4.9.7-.2 1.45-.3 2.2-.3.75 0 1.5.1 2.2.3 1.67-1.15 2.4-.9 2.4-.9.47 1.2.17 2.08.08 2.3.56.62.9 1.41.9 2.37 0 3.38-2.08 4.13-4.06 4.35.31.27.58.82.58 1.66 0 1.2-.01 2.17-.01 2.47 0 .23.16.5.61.41C18.46 18.38 21 15 21 11 21 6.03 16.97 2 12 2z" fill="currentColor"/></svg>
+          GitHub
+        </a>
+        <a class="chip" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip">Location: Vadodara, India</span>
+        <span class="chip">Open to internships</span>
+        <span class="chip">Study: ML & Cybersecurity (4 hrs/day)</span>
+      </div>
+    </div>
+
+    <aside class="card profile" role="complementary" aria-label="Profile">
+      <div class="avatar" aria-hidden="true">PM</div>
+      <div style="text-align:center">
+        <strong style="font-size:18px">Pragya Mehta</strong>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Full-stack developer • Student • Learner</div>
+      </div>
+      <div class="meta" style="margin-top:12px">
+        <div class="m"><strong>4+</strong><span>Projects</span></div>
+        <div class="m"><strong>4 hrs/day</strong><span>Study</span></div>
+      </div>
+      <div style="margin-top:14px;width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
+        <a class="btn btn-primary" href="mailto:pragyaj073@gmail.com?subject=Hi%20Pragya">Email: pragyaj073@gmail.com</a>
+        <button class="btn btn-ghost" id="copyPhoneBtn">Copy phone: 83205483205</button>
+        <a class="btn btn-ghost" href="tel:+9183205483205">Call</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projectsHeading" style="margin-top:6px">
+    <div class="section-title">
+      <h2 id="projectsHeading" style="margin:0">Selected Projects</h2>
+      <div class="small muted">Filter: <strong style="color:#fff;margin-left:8px">All</strong></div>
+    </div>
+
+    <div class="projects" role="list">
+      <!-- Large, descriptive project card template -->
+      <article class="proj" role="listitem" aria-label="Exam Paper Generator project">
+        <div class="thumb">Exam Paper Generator — export templates & previous year papers</div>
+        <h3>Exam Paper Generator</h3>
+        <p>Tool to upload past-year questions, tag them, and generate printable exam papers and templates. Exports to DOCX/PDF-friendly formats.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">CSV</span></div>
+      </article>
+
+      <article class="proj" role="listitem" aria-label="Portfolio site project">
+        <div class="thumb">Portfolio Site</div>
+        <h3>Portfolio Site</h3>
+        <p>This responsive and animated portfolio is built with accessible HTML, modern CSS and vanilla JavaScript — simple to host on GitHub Pages or Netlify.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
+      </article>
+
+      <article class="proj" role="listitem" aria-label="IoT Dashboard">
+        <div class="thumb">IoT Dashboard (Concept)</div>
+        <h3>IoT Dashboard (Concept)</h3>
+        <p>Prototype dashboard for sensor data with charts, realtime updates (concept using MQTT/websockets) and role-based views.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">MQTT</span></div>
+      </article>
+
+      <article class="proj" role="listitem" aria-label="Cybersecurity Roadmap">
+        <div class="thumb">Cybersecurity Roadmap</div>
+        <h3>Cybersecurity Roadmap</h3>
+        <p>Interactive learning roadmap and study plan for beginners with weekly milestones and project suggestions for internships.</p>
+        <div class="tags"><span class="tag">Docs</span><span class="tag">Roadmap</span></div>
+      </article>
+
+      <article class="proj" role="listitem" aria-label="C practice">
+        <div class="thumb">Array & Strings practice</div>
+        <h3>Array &amp; Strings Practice</h3>
+        <p>Collection of C programs for arrays, strings and matrix problems — helpful for college labs and interview practice.</p>
+        <div class="tags"><span class="tag">C</span><span class="tag">Practice</span></div>
+      </article>
+
+      <article class="proj" role="listitem" aria-label="ML notes">
+        <div class="thumb">Machine Learning Notes</div>
+        <h3>Machine Learning Notes</h3>
+        <p>Study notes and simple notebooks covering classification, regression, and model evaluation — perfect for beginners.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">ML</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS & EDUCATION TIMELINE -->
+  <section id="skills" style="margin-top:20px">
+    <div class="section-title"><h2 style="margin:0">Skills</h2><div class="small muted">Languages & tools</div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">Core skills</h3>
+        <ul class="skills" aria-label="Skills list">
+          <li>HTML &amp; CSS (responsive, semantic)</li>
+          <li>JavaScript (vanilla)</li>
+          <li>Python (basics &amp; ML)</li>
+          <li>C programming</li>
+          <li>Git &amp; GitHub</li>
+          <li>Linux basics</li>
+          <li>MQTT / IoT basics</li>
+          <li>Basic cybersecurity fundamentals</li>
+        </ul>
+      </div>
+
+      <div class="card timeline" id="timeline">
+        <h3 style="margin-top:0">Education & Timeline</h3>
+
+        <div class="timeline-item">
+          <div class="dot" aria-hidden="true"></div>
+          <div>
+            <h4>Bachelor / Ongoing studies</h4>
+            <p class="small muted">Studying Computer Science topics — focusing on programming, data structures, and systems. Actively learning ML & cybersecurity (4 hours/day).</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <h4>Self projects & practice</h4>
+            <p class="small muted">Worked on practice sets — C programs, arrays & strings, IoT dashboard prototypes, and exam paper generator tool.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <h4>Career goal</h4>
+            <p class="small muted">Secure internships in web development, ML or cybersecurity; contribute to real projects and keep learning every day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / EXTRA -->
+  <section id="extra" style="margin-top:20px">
+    <div class="section-title"><h2 style="margin:0">Extras</h2><div class="small muted">Testimonials & hobbies</div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">Testimonials</h3>
+        <p class="small muted">"Focused and quick learner — takes feedback well and ships functional code." — Instructor / Mentor (example)</p>
+        <p class="small muted">"Practical skills on C and Python; strong willingness to work on projects and learn." — Peer review (example)</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Hobbies & Interests</h3>
+        <p class="small muted">Coding practice, reading about ML / cybersecurity, exploring IoT device projects, and creating small web apps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="margin-top:20px">
+    <div class="section-title"><h2 style="margin:0">Contact</h2><div class="small muted">Let's build something</div></div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <p class="muted">Want to work together? Use the buttons or the quick form below. The form opens your default email client pre-filled.</p>
+
+      <div class="contact-actions" role="group" aria-label="Contact actions">
+        <a class="btn btn-primary" href="mailto:pragyaj073@gmail.com?subject=Portfolio%20contact">Email: pragyaj073@gmail.com</a>
+        <button class="btn btn-ghost" id="copyPhoneBtn2">Copy phone: 83205483205</button>
+        <a class="btn btn-ghost" href="tel:+9183205483205">Call</a>
+        <button class="btn btn-ghost" id="downloadTxtResume">Download text resume</button>
+      </div>
+
+      <form id="contactForm" style="margin-top:8px;display:flex;flex-direction:column;gap:8px" aria-label="Contact form">
+        <div class="form-row">
+          <input id="cf-name" type="text" placeholder="Your name" required />
+          <input id="cf-email" type="email" placeholder="Your email" required />
+        </div>
+        <textarea id="cf-message" rows="4" placeholder="Message" required></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send (opens email)</button>
+          <div id="formStatus" class="small muted"></div>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <footer style="margin-top:22px">© 2025 Pragya Mehta — Built with ❤️</footer>
+
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   JavaScript: interactions, accessibility helpers, small utilities
+   ========================================================================== */
+
+(function(){
+  // cached selectors
+  const pageWrap = document.getElementById('pageWrap');
+  const copyBtn = document.getElementById('copyPhoneBtn');
+  const copyBtn2 = document.getElementById('copyPhoneBtn2');
+  const toastEl = document.getElementById('toast');
+  const themeToggle = document.getElementById('themeToggle');
+  const downloadResumeBtn = document.getElementById('downloadResumeBtn');
+  const downloadTxtResume = document.getElementById('downloadTxtResume');
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  // user contact
+  const EMAIL = 'pragyaj073@gmail.com';
+  const PHONE = '83205483205';
+
+  /* ---------------------------
+     Utility: show a toast
+     --------------------------- */
+  function showToast(msg, ms = 2400){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(()=> {
+      toastEl.classList.remove('show');
+    }, ms);
+  }
+
+  /* ---------------------------
+     Copy phone to clipboard (safe)
+     --------------------------- */
+  async function copyPhone(){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(PHONE);
+        showToast('Phone copied: ' + PHONE);
+      } else {
+        // fallback
+        const res = prompt('Copy this phone number:', PHONE);
+        if(res) showToast('Phone copied (manual)');
+      }
+    } catch(e){
+      const res = prompt('Copy this phone number:', PHONE);
+      if(res) showToast('Phone copied (manual)');
+    }
+  }
+  if(copyBtn) copyBtn.addEventListener('click', copyPhone);
+  if(copyBtn2) copyBtn2.addEventListener('click', copyPhone);
+
+  /* ---------------------------
+     Contact form: open mailto with prefilled body
+     --------------------------- */
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+
+      if(!name || !email || !message){
+        formStatus.textContent = 'Please fill all fields.';
+        return;
+      }
+
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message);
+      const mailto = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+      // open user's email client
+      window.location.href = mailto;
+      formStatus.textContent = 'Opening your mail client...';
+      setTimeout(()=> formStatus.textContent = '', 2500);
+    });
+  }
+
+  /* ---------------------------
+     Simple reveal animation for project cards on scroll
+     --------------------------- */
+  function revealOnScroll(){
+    const cards = document.querySelectorAll('.proj');
+    const trigger = window.innerHeight * 0.88;
+    cards.forEach(c => {
+      const top = c.getBoundingClientRect().top;
+      if(top < trigger){
+        c.classList.add('show');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  /* ---------------------------
+     Theme toggle (dark/light) persisted in localStorage
+     --------------------------- */
+  const THEME_KEY = 'pm_theme';
+  function setTheme(name){
+    if(name === 'light'){
+      document.documentElement.classList.add('light');
+      themeToggle.textContent = '☀️';
+    } else {
+      document.documentElement.classList.remove('light');
+      themeToggle.textContent = '🌙';
+    }
+    try{ localStorage.setItem(THEME_KEY, name); } catch(e){}
+  }
+  // initialize
+  (function initTheme(){
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+    if(!saved){
+      // prefer dark by default; detect system preference
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme:light)').matches;
+      saved = prefersLight ? 'light' : 'dark';
+    }
+    setTheme(saved);
+  })();
+  themeToggle.addEventListener('click', function(){
+    const isLight = document.documentElement.classList.contains('light');
+    setTheme(isLight ? 'dark' : 'light');
+    showToast('Theme: ' + (isLight ? 'Dark' : 'Light'));
+  });
+
+  /* ---------------------------
+     Download resume (simple text file) — client-only
+     --------------------------- */
+  function generateResumeText(){
+    const lines = [
+      'Pragya Mehta',
+      'Location: Vadodara, India',
+      'Email: ' + EMAIL,
+      'Phone: ' + PHONE,
+      '',
+      'Profile:',
+      'Full-stack developer and student, learning machine learning & cybersecurity. Focused on building web apps, accessible UI, and practical projects.',
+      '',
+      'Skills:',
+      '- HTML & CSS (responsive)',
+      '- JavaScript (vanilla)',
+      '- Python (basics & ML)',
+      '- C programming',
+      '- Git & GitHub',
+      '- Linux basics',
+      '',
+      'Projects:',
+      '- Exam Paper Generator — tool for creating/exporting exam papers',
+      '- Portfolio Site — personal site (this one)',
+      '- IoT Dashboard (concept)',
+      '- Cybersecurity Roadmap — learning plan',
+      '',
+      'Education:',
+      '- Ongoing studies (Computer Science fundamentals, self practice)',
+      '',
+      'Availability: Open to internships and part-time contributions. Studies ~4 hours/day.'
+    ];
+    return lines.join('\\n');
+  }
+  if(downloadResumeBtn){
+    downloadResumeBtn.addEventListener('click', function(){
+      const contents = generateResumeText();
+      const blob = new Blob([contents], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Pragya_Mehta_Resume.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Resume download started');
+    });
+  }
+
+  if(downloadTxtResume){
+    downloadTxtResume.addEventListener('click', function(){
+      const contents = generateResumeText();
+      const blob = new Blob([contents], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Pragya_Mehta_Resume.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Text resume downloaded');
+    });
+  }
+
+  /* ---------------------------
+     Accessibility: keyboard focus outlines (only when using keyboard)
+     --------------------------- */
+  (function(){
+    let usingKeyboard = false;
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        usingKeyboard = true;
+        document.documentElement.classList.add('show-focus');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+  })();
+
+  /* ---------------------------
+     Small: make all external anchor links open in a new tab safely
+     --------------------------- */
+  (function markExternal(){
+    document.querySelectorAll('a[target="_blank"]').forEach(a=>{
+      a.setAttribute('rel', 'noopener noreferrer');
+    });
+  })();
+
+  /* ---------------------------
+     Optional: console message for friendliness
+     --------------------------- */
+  try{
+    console.log('%cHello, Pragya 👋 — your portfolio is ready.', 'color:#7c3aed; font-weight:700; font-size:12px');
+  } catch(e){}
+
+})(); // end wrapper
+</script>
+</body>
+</html>
